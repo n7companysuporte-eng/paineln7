@@ -1,0 +1,3461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N7 Company | Painel V2</title>
+
+<style>
+:root{
+ --bg:#070a10;
+ --panel:#0f141d;
+ --panel2:#151c27;
+ --line:#252e3d;
+ --text:#f4f7fb;
+ --muted:#8d98aa;
+ --primary:#6c63ff;
+ --primary2:#8c84ff;
+ --green:#22c55e;
+ --red:#ef4444;
+ --yellow:#f59e0b;
+ --blue:#3b82f6
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+.app{
+ min-height:100vh;
+ display:flex
+}
+
+.sidebar{
+ width:255px;
+ position:fixed;
+ inset:0 auto 0 0;
+ background:#0a0e15;
+ border-right:1px solid var(--line);
+ padding:18px 13px;
+ z-index:30
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ padding:8px 9px 25px
+}
+
+.logoIcon{
+ width:43px;
+ height:43px;
+ border-radius:12px;
+ background:linear-gradient(135deg,#6c63ff,#a855f7);
+ display:grid;
+ place-items:center;
+ font-weight:900
+}
+
+.logo strong{display:block}
+.logo small{
+ color:var(--muted);
+ font-size:10px
+}
+
+.menuTitle{
+ font-size:10px;
+ color:#626d7e;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ margin:17px 10px 7px
+}
+
+.menu button{
+ width:100%;
+ border:0;
+ background:transparent;
+ color:#98a2b3;
+ text-align:left;
+ padding:11px 12px;
+ border-radius:9px
+}
+
+.menu button:hover,
+.menu button.active{
+ background:#171e2b;
+ color:#fff
+}
+
+.menu button.active{
+ border-left:3px solid var(--primary)
+}
+
+.main{
+ margin-left:255px;
+ width:calc(100% - 255px)
+}
+
+.topbar{
+ height:70px;
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:#090d14;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 27px
+}
+
+.topTitle{font-weight:700}
+
+.topRight{
+ display:flex;
+ gap:9px;
+ align-items:center
+}
+
+.icon{
+ width:38px;
+ height:38px;
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:#fff;
+ border-radius:9px
+}
+
+.avatar{
+ width:38px;
+ height:38px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#6c63ff,#a855f7);
+ display:grid;
+ place-items:center;
+ font-weight:800
+}
+
+.mobile{display:none}
+
+.content{padding:27px}
+
+.page{display:none}
+.page.active{display:block}
+
+.pageHead{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:21px
+}
+
+.pageHead h2{
+ margin:0;
+ font-size:24px
+}
+
+.pageHead p{
+ margin:5px 0 0;
+ color:var(--muted);
+ font-size:13px
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+ margin-bottom:18px
+}
+
+.card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:19px
+}
+
+.metricLabel{
+ color:var(--muted);
+ font-size:12px
+}
+
+.metric{
+ font-size:25px;
+ font-weight:800;
+ margin-top:13px
+}
+
+.sub{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:7px
+}
+
+.green{color:var(--green)}
+.red{color:var(--red)}
+.yellow{color:var(--yellow)}
+.blue{color:var(--blue)}
+
+.grid2{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:17px
+}
+
+.cardTitle{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:16px
+}
+
+.cardTitle h3{
+ margin:0;
+ font-size:15px
+}
+
+.muted{color:var(--muted)}
+
+.tableWrap{overflow:auto}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:700px
+}
+
+th{
+ text-align:left;
+ color:#697486;
+ font-size:10px;
+ text-transform:uppercase;
+ padding:11px;
+ border-bottom:1px solid var(--line)
+}
+
+td{
+ padding:13px 11px;
+ border-bottom:1px solid #1c2430;
+ font-size:12px
+}
+
+.badge{
+ display:inline-block;
+ border-radius:20px;
+ padding:5px 9px;
+ font-size:10px
+}
+
+.badge.green{
+ background:#10331d;
+ color:#55dc7f
+}
+
+.badge.red{
+ background:#371619;
+ color:#ff7a7a
+}
+
+.badge.yellow{
+ background:#392b0b;
+ color:#f6bf51
+}
+
+.badge.blue{
+ background:#102a49;
+ color:#69aaff
+}
+
+.btn{
+ border:0;
+ background:var(--primary);
+ color:#fff;
+ border-radius:8px;
+ padding:10px 14px;
+ font-weight:700
+}
+
+.btn:hover{
+ background:var(--primary2)
+}
+
+.btn.secondary{
+ background:#1a2230;
+ border:1px solid var(--line)
+}
+
+.btn.danger{
+ background:#3a171a;
+ color:#ff7d7d
+}
+
+.btn.small{
+ padding:7px 9px;
+ font-size:10px
+}
+
+.actions{
+ display:flex;
+ gap:6px;
+ flex-wrap:wrap
+}
+
+.filters{
+ display:flex;
+ gap:9px;
+ margin-bottom:17px;
+ flex-wrap:wrap
+}
+
+.input,
+select,
+textarea{
+ width:100%;
+ background:#0c1119;
+ color:#fff;
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:10px 11px;
+ outline:none
+}
+
+.input:focus,
+select:focus,
+textarea:focus{
+ border-color:var(--primary)
+}
+
+.search{max-width:310px}
+
+.modal{
+ position:fixed;
+ inset:0;
+ background:#000b;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ z-index:100
+}
+
+.modal.show{display:flex}
+
+.modalBox{
+ width:min(620px,100%);
+ max-height:92vh;
+ overflow:auto;
+ background:#101620;
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:22px
+}
+
+.modalHead{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:18px
+}
+
+.modalHead h3{margin:0}
+
+.close{
+ background:none;
+ border:0;
+ color:#9ba5b4;
+ font-size:24px
+}
+
+.formGrid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px
+}
+
+.group{margin-bottom:13px}
+
+.group.full{grid-column:1/-1}
+
+.group label{
+ display:block;
+ color:#a6afbd;
+ font-size:11px;
+ margin-bottom:6px
+}
+
+.modalFoot{
+ display:flex;
+ justify-content:flex-end;
+ gap:8px;
+ margin-top:18px
+}
+
+.chart{
+ height:230px;
+ display:flex;
+ align-items:flex-end;
+ gap:10px
+}
+
+.barCol{
+ height:100%;
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-end;
+ gap:6px
+}
+
+.bar{
+ width:min(45px,70%);
+ background:linear-gradient(#918aff,#5b53ee);
+ border-radius:6px 6px 2px 2px
+}
+
+.barLabel,
+.barValue{
+ font-size:9px;
+ color:#7d8899
+}
+
+.calendarWrap{overflow:auto}
+
+.calendar{
+ display:grid;
+ grid-template-columns:repeat(7,minmax(95px,1fr));
+ gap:5px;
+ min-width:700px
+}
+
+.calHead{
+ text-align:center;
+ color:#768193;
+ font-size:10px;
+ padding:8px
+}
+
+.day{
+ min-height:105px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:#0c1119;
+ padding:7px
+}
+
+.dayNum{
+ font-size:10px;
+ color:#aab3c0
+}
+
+.event{
+ font-size:9px;
+ padding:5px;
+ margin-top:5px;
+ background:#242052;
+ border-left:3px solid var(--primary);
+ border-radius:4px
+}
+
+.event.approved{
+ background:#11331e;
+ border-color:var(--green)
+}
+
+.preview{
+ width:100%;
+ max-height:280px;
+ object-fit:contain;
+ background:#090d14;
+ border:1px solid var(--line);
+ border-radius:10px;
+ margin-top:10px
+}
+
+.empty{
+ padding:28px;
+ text-align:center;
+ color:var(--muted);
+ font-size:12px
+}
+
+.notice{
+ background:#141b27;
+ border:1px solid var(--line);
+ padding:13px;
+ border-radius:9px;
+ color:#aeb7c4;
+ font-size:12px;
+ margin-bottom:15px
+}
+
+.reportChecks{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:9px
+}
+
+.check{
+ background:#0c1119;
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:10px;
+ font-size:12px
+}
+
+.check input{
+ accent-color:var(--primary)
+}
+
+@media(max-width:1000px){
+ .cards{
+  grid-template-columns:repeat(2,1fr)
+ }
+
+ .grid2{
+  grid-template-columns:1fr
+ }
+}
+
+@media(max-width:700px){
+ .sidebar{
+  transform:translateX(-100%);
+  transition:.2s
+ }
+
+ .sidebar.open{
+  transform:translateX(0)
+ }
+
+ .main{
+  margin-left:0;
+  width:100%
+ }
+
+ .mobile{
+  display:inline-block;
+  margin-right:8px
+ }
+
+ .topbar{
+  padding:0 14px
+ }
+
+ .content{
+  padding:18px 13px
+ }
+
+ .cards{
+  grid-template-columns:1fr 1fr;
+  gap:9px
+ }
+
+ .card{
+  padding:14px
+ }
+
+ .metric{
+  font-size:20px
+ }
+
+ .formGrid{
+  grid-template-columns:1fr
+ }
+
+ .group.full{
+  grid-column:auto
+ }
+
+ .reportChecks{
+  grid-template-columns:1fr
+ }
+}
+
+@media(max-width:430px){
+ .cards{
+  grid-template-columns:1fr
+ }
+
+ .pageHead{
+  align-items:flex-start
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="logo">
+<div class="logoIcon">N7</div>
+<div>
+<strong>N7 Company</strong>
+<small>Marketing Intelligence</small>
+</div>
+</div>
+
+<nav class="menu">
+
+<div class="menuTitle">Principal</div>
+
+<button class="active" onclick="showPage('dashboard',this)">
+▣ Dashboard
+</button>
+
+<div class="menuTitle">Clientes</div>
+
+<button onclick="showPage('clientes',this)">
+♙ Clientes
+</button>
+
+<button onclick="showPage('contratos',this)">
+▤ Contratos
+</button>
+
+<div class="menuTitle">Conteúdo</div>
+
+<button onclick="showPage('conteudo',this)">
+▦ Calendário
+</button>
+
+<button onclick="showPage('artes',this)">
+🎨 Aprovação de Artes
+</button>
+
+<div class="menuTitle">Marketing</div>
+
+<button onclick="showPage('trafego',this)">
+◉ Tráfego Pago
+</button>
+
+<button onclick="showPage('vendas',this)">
+↗ Vendas & CRM
+</button>
+
+<div class="menuTitle">Gestão</div>
+
+<button onclick="showPage('relatorios',this)">
+▤ Relatórios
+</button>
+
+<button onclick="showPage('financeiro',this)">
+R$ Mensalidades
+</button>
+
+</nav>
+
+</aside>
+
+
+<main class="main">
+
+<header class="topbar">
+
+<div style="display:flex;align-items:center">
+
+<button class="icon mobile" onclick="toggleSidebar()">
+☰
+</button>
+
+<span class="topTitle" id="topTitle">
+Dashboard
+</span>
+
+</div>
+
+<div class="topRight">
+
+<button class="icon" onclick="backup()" title="Backup">
+↓
+</button>
+
+<button class="icon" onclick="restoreInput()" title="Restaurar">
+↑
+</button>
+
+<input
+type="file"
+id="restoreFile"
+accept=".json"
+style="display:none"
+onchange="restore(event)"
+>
+
+<div class="avatar">
+N7
+</div>
+
+</div>
+
+</header>
+
+
+<div class="content">
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page active">
+
+<div class="pageHead">
+
+<div>
+<h2>Dashboard</h2>
+<p>Visão geral da N7 Company.</p>
+</div>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<div class="metricLabel">Clientes ativos</div>
+<div class="metric" id="dClients">0</div>
+<div class="sub green">contratos ativos</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Mensalidades recebidas</div>
+<div class="metric" id="dReceived">R$ 0</div>
+<div class="sub">no período registrado</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Leads</div>
+<div class="metric" id="dLeads">0</div>
+<div class="sub blue">CRM</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Faturamento de vendas</div>
+<div class="metric" id="dSales">R$ 0</div>
+<div class="sub green">vendas ganhas</div>
+</div>
+
+</div>
+
+
+<div class="grid2">
+
+<div class="card">
+
+<div class="cardTitle">
+<h3>Receita mensal</h3>
+<span class="muted">base atual</span>
+</div>
+
+<div class="chart" id="chart"></div>
+
+</div>
+
+
+<div class="card">
+
+<div class="cardTitle">
+<h3>Artes aguardando aprovação</h3>
+<span class="muted" id="pendingCount">0</span>
+</div>
+
+<div id="pendingList"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CLIENTES -->
+
+<section id="clientes" class="page">
+
+<div class="pageHead">
+
+<div>
+<h2>Clientes</h2>
+<p>Cadastro e acompanhamento dos clientes.</p>
+</div>
+
+<button class="btn" onclick="openModal('clientModal')">
++ Novo cliente
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="filters">
+
+<input
+class="input search"
+id="clientSearch"
+placeholder="Pesquisar cliente..."
+oninput="renderClients()"
+>
+
+</div>
+
+
+<div class="tableWrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Cliente</th>
+<th>Empresa</th>
+<th>Plano</th>
+<th>Mensalidade</th>
+<th>Vencimento</th>
+<th>Status</th>
+<th></th>
+</tr>
+
+</thead>
+
+<tbody id="clientsTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTRATOS -->
+
+<section id="contratos" class="page">
+
+<div class="pageHead">
+
+<div>
+<h2>Contratos</h2>
+<p>Controle de início, vencimento e valor.</p>
+</div>
+
+<button class="btn" onclick="openModal('contractModal')">
++ Novo contrato
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="tableWrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Cliente</th>
+<th>Início</th>
+<th>Vencimento</th>
+<th>Valor</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody id="contractsTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTEUDO -->
+
+<section id="conteudo" class="page">
+
+<div class="pageHead">
+
+<div>
+<h2>Calendário de Conteúdo</h2>
+<p>Planejamento de posts e publicações.</p>
+</div>
+
+<button class="btn" onclick="openModal('postModal')">
++ Nova publicação
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="calendarWrap">
+
+<div class="calendar">
+
+<div class="calHead">DOM</div>
+<div class="calHead">SEG</div>
+<div class="calHead">TER</div>
+<div class="calHead">QUA</div>
+<div class="calHead">QUI</div>
+<div class="calHead">SEX</div>
+<div class="calHead">SÁB</div>
+
+<div id="calendarDays" style="display:contents"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ARTES -->
+
+<section id="artes" class="page">
+
+<div class="pageHead">
+
+<div>
+<h2>Aprovação de Artes</h2>
+<p>Envie artes para aprovação e registre alterações.</p>
+</div>
+
+<button class="btn" onclick="openModal('artModal')">
++ Nova arte
+</button>
+
+</div>
+
+
+<div class="notice">
+O cliente pode ser informado sobre o status. A arte pode ser aprovada ou devolvida para alteração com observação.
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<div class="metricLabel">Pendentes</div>
+<div class="metric yellow" id="aPending">0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Aprovadas</div>
+<div class="metric green" id="aApproved">0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Alterações</div>
+<div class="metric red" id="aChanges">0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Total</div>
+<div class="metric" id="aTotal">0</div>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="tableWrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Arte</th>
+<th>Cliente</th>
+<th>Data</th>
+<th>Status</th>
+<th>Observação</th>
+<th>Ações</th>
+</tr>
+
+</thead>
+
+<tbody id="artsTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TRAFEGO -->
+
+<section id="trafego" class="page">
+
+<div class="pageHead">
+
+<div>
+<h2>Tráfego Pago</h2>
+<p>Campanhas, investimento, CPL e ROAS.</p>
+</div>
+
+<button class="btn" onclick="openModal('campaignModal')">
++ Nova campanha
+</button>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<div class="metricLabel">Investimento</div>
+<div class="metric" id="tInvest">R$ 0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Leads</div>
+<div class="metric" id="tLeads">0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">CPL</div>
+<div class="metric" id="tCpl">R$ 0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">ROAS</div>
+<div class="metric" id="tRoas">0x</div>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="tableWrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Campanha</th>
+<th>Cliente</th>
+<th>Investimento</th>
+<th>Leads</th>
+<th>CPL</th>
+<th>Faturamento</th>
+<th>ROAS</th>
+</tr>
+
+</thead>
+
+<tbody id="campaignsTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- VENDAS -->
+
+<section id="vendas" class="page">
+
+<div class="pageHead">
+
+<div>
+<h2>Vendas & CRM</h2>
+<p>Leads, follow-up, propostas e vendas.</p>
+</div>
+
+<button class="btn" onclick="openModal('leadModal')">
++ Novo lead
+</button>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<div class="metricLabel">Leads</div>
+<div class="metric" id="vLeads">0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Propostas</div>
+<div class="metric" id="vProps">0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Vendas</div>
+<div class="metric" id="vWon">0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Faturamento</div>
+<div class="metric" id="vRevenue">R$ 0</div>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="tableWrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Lead</th>
+<th>WhatsApp</th>
+<th>Interesse</th>
+<th>Status</th>
+<th>Follow-up</th>
+<th>Valor</th>
+</tr>
+
+</thead>
+
+<tbody id="leadsTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RELATORIOS -->
+
+<section id="relatorios" class="page">
+
+<div class="pageHead">
+
+<div>
+<h2>Relatórios selecionados</h2>
+<p>Escolha exatamente o que deseja incluir.</p>
+</div>
+
+<div class="actions">
+
+<button class="btn secondary" onclick="exportReport()">
+Exportar PDF/Impressão
+</button>
+
+<button class="btn" onclick="generateReport()">
+Gerar
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="cardTitle">
+<h3>Seções do relatório</h3>
+<span class="muted">marque as desejadas</span>
+</div>
+
+
+<div class="reportChecks">
+
+<label class="check">
+<input type="checkbox" value="clientes" checked>
+Clientes
+</label>
+
+<label class="check">
+<input type="checkbox" value="conteudo" checked>
+Conteúdo
+</label>
+
+<label class="check">
+<input type="checkbox" value="trafego" checked>
+Tráfego pago
+</label>
+
+<label class="check">
+<input type="checkbox" value="leads" checked>
+Leads e CRM
+</label>
+
+<label class="check">
+<input type="checkbox" value="vendas" checked>
+Vendas
+</label>
+
+<label class="check">
+<input type="checkbox" value="financeiro" checked>
+Financeiro
+</label>
+
+<label class="check">
+<input type="checkbox" value="mensalidades" checked>
+Mensalidades
+</label>
+
+<label class="check">
+<input type="checkbox" value="comissoes" checked>
+Comissões
+</label>
+
+</div>
+
+</div>
+
+
+<div class="card" style="margin-top:16px">
+
+<div id="reportOutput" class="muted">
+Selecione as seções e clique em "Gerar".
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FINANCEIRO -->
+
+<section id="financeiro" class="page">
+
+<div class="pageHead">
+
+<div>
+<h2>Controle de Mensalidades</h2>
+<p>Pagamentos, vencimentos, inadimplência e comissões.</p>
+</div>
+
+<button class="btn" onclick="openModal('paymentModal')">
++ Nova mensalidade
+</button>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<div class="metricLabel">Recebido</div>
+<div class="metric green" id="fReceived">R$ 0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">A receber</div>
+<div class="metric yellow" id="fDue">R$ 0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Atrasado</div>
+<div class="metric red" id="fLate">R$ 0</div>
+</div>
+
+<div class="card">
+<div class="metricLabel">Comissões</div>
+<div class="metric" id="fComm">R$ 0</div>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="tableWrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Cliente</th>
+<th>Valor</th>
+<th>Vencimento</th>
+<th>Pagamento</th>
+<th>Status</th>
+<th>Comissão</th>
+<th>Ação</th>
+</tr>
+
+</thead>
+
+<tbody id="paymentsTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+</div>
+
+
+<!-- MODAL CLIENTE -->
+
+<div class="modal" id="clientModal">
+
+<div class="modalBox">
+
+<div class="modalHead">
+<h3>Novo cliente</h3>
+<button class="close" onclick="closeModal('clientModal')">×</button>
+</div>
+
+<div class="formGrid">
+
+<div class="group">
+<label>Nome</label>
+<input class="input" id="cName">
+</div>
+
+<div class="group">
+<label>Empresa</label>
+<input class="input" id="cCompany">
+</div>
+
+<div class="group">
+<label>Plano</label>
+<select id="cPlan">
+<option>Básico</option>
+<option>Profissional</option>
+<option>Premium</option>
+</select>
+</div>
+
+<div class="group">
+<label>Mensalidade</label>
+<input class="input" id="cValue" type="number">
+</div>
+
+<div class="group">
+<label>Dia do vencimento</label>
+<input class="input" id="cDue" type="number" min="1" max="31" value="10">
+</div>
+
+</div>
+
+<div class="modalFoot">
+
+<button class="btn secondary" onclick="closeModal('clientModal')">
+Cancelar
+</button>
+
+<button class="btn" onclick="addClient()">
+Cadastrar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MODAL CONTRATO -->
+
+<div class="modal" id="contractModal">
+
+<div class="modalBox">
+
+<div class="modalHead">
+<h3>Novo contrato</h3>
+<button class="close" onclick="closeModal('contractModal')">×</button>
+</div>
+
+<div class="formGrid">
+
+<div class="group">
+<label>Cliente</label>
+<input class="input" id="ctClient">
+</div>
+
+<div class="group">
+<label>Valor</label>
+<input class="input" id="ctValue" type="number">
+</div>
+
+<div class="group">
+<label>Início</label>
+<input class="input" id="ctStart" type="date">
+</div>
+
+<div class="group">
+<label>Vencimento</label>
+<input class="input" id="ctEnd" type="date">
+</div>
+
+</div>
+
+<div class="modalFoot">
+
+<button class="btn secondary" onclick="closeModal('contractModal')">
+Cancelar
+</button>
+
+<button class="btn" onclick="addContract()">
+Cadastrar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MODAL POST -->
+
+<div class="modal" id="postModal">
+
+<div class="modalBox">
+
+<div class="modalHead">
+<h3>Nova publicação</h3>
+<button class="close" onclick="closeModal('postModal')">×</button>
+</div>
+
+<div class="formGrid">
+
+<div class="group">
+<label>Cliente</label>
+<input class="input" id="pClient">
+</div>
+
+<div class="group">
+<label>Tema</label>
+<input class="input" id="pTheme">
+</div>
+
+<div class="group">
+<label>Data</label>
+<input class="input" id="pDate" type="date">
+</div>
+
+<div class="group">
+<label>Status</label>
+<select id="pStatus">
+<option>Em produção</option>
+<option>Aguardando aprovação</option>
+<option>Aprovado</option>
+<option>Publicado</option>
+</select>
+</div>
+
+<div class="group full">
+<label>Legenda</label>
+<textarea id="pCaption" rows="4"></textarea>
+</div>
+
+</div>
+
+<div class="modalFoot">
+
+<button class="btn secondary" onclick="closeModal('postModal')">
+Cancelar
+</button>
+
+<button class="btn" onclick="addPost()">
+Salvar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MODAL ARTE -->
+
+<div class="modal" id="artModal">
+
+<div class="modalBox">
+
+<div class="modalHead">
+<h3>Nova arte para aprovação</h3>
+<button class="close" onclick="closeModal('artModal')">×</button>
+</div>
+
+<div class="formGrid">
+
+<div class="group">
+<label>Nome da arte</label>
+<input class="input" id="aName">
+</div>
+
+<div class="group">
+<label>Cliente</label>
+<input class="input" id="aClient">
+</div>
+
+<div class="group">
+<label>Data</label>
+<input class="input" id="aDate" type="date">
+</div>
+
+<div class="group">
+<label>Status</label>
+<select id="aStatus">
+<option>Pendente</option>
+<option>Aprovada</option>
+<option>Alteração solicitada</option>
+</select>
+</div>
+
+<div class="group full">
+
+<label>Arquivo da arte</label>
+
+<input
+class="input"
+id="aFile"
+type="file"
+accept="image/*"
+onchange="previewArt(event)"
+>
+
+<img
+id="artPreview"
+class="preview"
+style="display:none"
+>
+
+</div>
+
+<div class="group full">
+
+<label>Observação</label>
+
+<textarea
+id="aNote"
+rows="3"
+placeholder="Ex.: alterar CTA, trocar foto..."
+></textarea>
+
+</div>
+
+</div>
+
+<div class="modalFoot">
+
+<button class="btn secondary" onclick="closeModal('artModal')">
+Cancelar
+</button>
+
+<button class="btn" onclick="addArt()">
+Enviar para aprovação
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MODAL CAMPANHA -->
+
+<div class="modal" id="campaignModal">
+
+<div class="modalBox">
+
+<div class="modalHead">
+<h3>Nova campanha</h3>
+<button class="close" onclick="closeModal('campaignModal')">×</button>
+</div>
+
+<div class="formGrid">
+
+<div class="group">
+<label>Campanha</label>
+<input class="input" id="caName">
+</div>
+
+<div class="group">
+<label>Cliente</label>
+<input class="input" id="caClient">
+</div>
+
+<div class="group">
+<label>Investimento</label>
+<input class="input" id="caInvest" type="number">
+</div>
+
+<div class="group">
+<label>Leads</label>
+<input class="input" id="caLeads" type="number">
+</div>
+
+<div class="group">
+<label>Faturamento</label>
+<input class="input" id="caRevenue" type="number">
+</div>
+
+</div>
+
+<div class="modalFoot">
+
+<button class="btn secondary" onclick="closeModal('campaignModal')">
+Cancelar
+</button>
+
+<button class="btn" onclick="addCampaign()">
+Salvar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MODAL LEAD -->
+
+<div class="modal" id="leadModal">
+
+<div class="modalBox">
+
+<div class="modalHead">
+<h3>Novo lead</h3>
+<button class="close" onclick="closeModal('leadModal')">×</button>
+</div>
+
+<div class="formGrid">
+
+<div class="group">
+<label>Nome</label>
+<input class="input" id="lName">
+</div>
+
+<div class="group">
+<label>WhatsApp</label>
+<input class="input" id="lPhone">
+</div>
+
+<div class="group">
+<label>Interesse</label>
+<input class="input" id="lInterest">
+</div>
+
+<div class="group">
+<label>Valor potencial</label>
+<input class="input" id="lValue" type="number">
+</div>
+
+<div class="group">
+<label>Status</label>
+
+<select id="lStatus">
+
+<option>Novo</option>
+<option>Contatado</option>
+<option>Interessado</option>
+<option>Proposta</option>
+<option>Negociação</option>
+<option>Venda</option>
+<option>Perdido</option>
+
+</select>
+
+</div>
+
+<div class="group">
+<label>Próximo follow-up</label>
+<input class="input" id="lFollow" type="date">
+</div>
+
+</div>
+
+<div class="modalFoot">
+
+<button class="btn secondary" onclick="closeModal('leadModal')">
+Cancelar
+</button>
+
+<button class="btn" onclick="addLead()">
+Salvar lead
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MODAL MENSALIDADE -->
+
+<div class="modal" id="paymentModal">
+
+<div class="modalBox">
+
+<div class="modalHead">
+<h3>Nova mensalidade</h3>
+<button class="close" onclick="closeModal('paymentModal')">×</button>
+</div>
+
+<div class="formGrid">
+
+<div class="group">
+<label>Cliente</label>
+<input class="input" id="payClient">
+</div>
+
+<div class="group">
+<label>Valor</label>
+<input class="input" id="payValue" type="number">
+</div>
+
+<div class="group">
+<label>Vencimento</label>
+<input class="input" id="payDue" type="date">
+</div>
+
+<div class="group">
+<label>Data do pagamento</label>
+<input class="input" id="payDate" type="date">
+</div>
+
+<div class="group">
+<label>Status</label>
+
+<select id="payStatus">
+
+<option>Pago</option>
+<option>Pendente</option>
+<option>Atrasado</option>
+
+</select>
+
+</div>
+
+<div class="group">
+<label>Comissão (%)</label>
+<input class="input" id="payComm" type="number" value="0">
+</div>
+
+</div>
+
+<div class="modalFoot">
+
+<button class="btn secondary" onclick="closeModal('paymentModal')">
+Cancelar
+</button>
+
+<button class="btn" onclick="addPayment()">
+Salvar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+const KEY="n7_company_v2";
+
+let db=
+JSON.parse(localStorage.getItem(KEY)||"null")
+||
+{
+ clients:[],
+ contracts:[],
+ posts:[],
+ arts:[],
+ campaigns:[],
+ leads:[],
+ payments:[]
+};
+
+const $=id=>document.getElementById(id);
+
+const money=n=>
+Number(n||0).toLocaleString(
+"pt-BR",
+{
+ style:"currency",
+ currency:"BRL"
+}
+);
+
+const esc=s=>
+String(s??"").replace(
+/[&<>"']/g,
+m=>({
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#039;"
+}[m])
+);
+
+const dateBR=d=>
+d&&/^\d{4}-\d{2}-\d{2}$/.test(d)
+?d.split("-").reverse().join("/")
+:d||"-";
+
+
+function save(){
+
+ localStorage.setItem(
+ KEY,
+ JSON.stringify(db)
+ );
+
+ renderAll();
+}
+
+
+function openModal(id){
+
+ $(id).classList.add("show");
+
+}
+
+
+function closeModal(id){
+
+ $(id).classList.remove("show");
+
+}
+
+
+function toggleSidebar(){
+
+ $("sidebar").classList.toggle("open");
+
+}
+
+
+function showPage(id,btn){
+
+ document
+ .querySelectorAll(".page")
+ .forEach(x=>x.classList.remove("active"));
+
+ $(id).classList.add("active");
+
+ document
+ .querySelectorAll(".menu button")
+ .forEach(x=>x.classList.remove("active"));
+
+ if(btn)btn.classList.add("active");
+
+ const titles={
+  dashboard:"Dashboard",
+  clientes:"Clientes",
+  contratos:"Contratos",
+  conteudo:"Calendário de Conteúdo",
+  artes:"Aprovação de Artes",
+  trafego:"Tráfego Pago",
+  vendas:"Vendas & CRM",
+  relatorios:"Relatórios Selecionados",
+  financeiro:"Controle de Mensalidades"
+ };
+
+ $("topTitle").textContent=
+ titles[id]||"N7 Company";
+
+ $("sidebar").classList.remove("open");
+
+}
+
+
+function addClient(){
+
+ let name=$("cName").value.trim();
+
+ if(!name){
+
+  alert("Informe o nome.");
+
+  return;
+
+ }
+
+ db.clients.push({
+
+  id:Date.now(),
+
+  name:name,
+
+  company:$("cCompany").value,
+
+  plan:$("cPlan").value,
+
+  value:+$("cValue").value||0,
+
+  due:+$("cDue").value||10,
+
+  status:"Ativo"
+
+ });
+
+ save();
+
+ closeModal("clientModal");
+
+}
+
+
+function delClient(id){
+
+ if(
+  confirm("Excluir cliente?")
+ ){
+
+  db.clients=
+  db.clients.filter(x=>x.id!==id);
+
+  save();
+
+ }
+
+}
+
+
+function addContract(){
+
+ db.contracts.push({
+
+  id:Date.now(),
+
+  client:$("ctClient").value,
+
+  value:+$("ctValue").value||0,
+
+  start:$("ctStart").value,
+
+  end:$("ctEnd").value,
+
+  status:"Ativo"
+
+ });
+
+ save();
+
+ closeModal("contractModal");
+
+}
+
+
+function addPost(){
+
+ db.posts.push({
+
+  id:Date.now(),
+
+  client:$("pClient").value,
+
+  theme:$("pTheme").value,
+
+  date:$("pDate").value,
+
+  status:$("pStatus").value,
+
+  caption:$("pCaption").value
+
+ });
+
+ save();
+
+ closeModal("postModal");
+
+}
+
+
+let artData="";
+
+
+function previewArt(e){
+
+ const f=e.target.files[0];
+
+ if(!f)return;
+
+ const r=new FileReader();
+
+ r.onload=()=>{
+
+  artData=r.result;
+
+  $("artPreview").src=artData;
+
+  $("artPreview").style.display="block";
+
+ };
+
+ r.readAsDataURL(f);
+
+}
+
+
+function addArt(){
+
+ db.arts.push({
+
+  id:Date.now(),
+
+  name:$("aName").value,
+
+  client:$("aClient").value,
+
+  date:$("aDate").value,
+
+  status:$("aStatus").value,
+
+  note:$("aNote").value,
+
+  image:artData
+
+ });
+
+ artData="";
+
+ save();
+
+ closeModal("artModal");
+
+ $("artPreview").style.display="none";
+
+}
+
+
+function setArtStatus(id,status){
+
+ let a=db.arts.find(x=>x.id===id);
+
+ if(a){
+
+  a.status=status;
+
+  if(status==="Aprovada")
+   a.note="Aprovada pela N7.";
+
+  save();
+
+ }
+
+}
+
+
+function delArt(id){
+
+ if(
+  confirm("Excluir esta arte?")
+ ){
+
+  db.arts=
+  db.arts.filter(x=>x.id!==id);
+
+  save();
+
+ }
+
+}
+
+
+function addCampaign(){
+
+ db.campaigns.push({
+
+  id:Date.now(),
+
+  name:$("caName").value,
+
+  client:$("caClient").value,
+
+  invest:+$("caInvest").value||0,
+
+  leads:+$("caLeads").value||0,
+
+  revenue:+$("caRevenue").value||0
+
+ });
+
+ save();
+
+ closeModal("campaignModal");
+
+}
+
+
+function addLead(){
+
+ db.leads.push({
+
+  id:Date.now(),
+
+  name:$("lName").value,
+
+  phone:$("lPhone").value,
+
+  interest:$("lInterest").value,
+
+  value:+$("lValue").value||0,
+
+  status:$("lStatus").value,
+
+  follow:$("lFollow").value
+
+ });
+
+ save();
+
+ closeModal("leadModal");
+
+}
+
+
+function addPayment(){
+
+ db.payments.push({
+
+  id:Date.now(),
+
+  client:$("payClient").value,
+
+  value:+$("payValue").value||0,
+
+  due:$("payDue").value,
+
+  payment:$("payDate").value,
+
+  status:$("payStatus").value,
+
+  comm:+$("payComm").value||0
+
+ });
+
+ save();
+
+ closeModal("paymentModal");
+
+}
+
+
+function renderClients(){
+
+ let q=
+ ($("clientSearch")?.value||"")
+ .toLowerCase();
+
+ $("clientsTable").innerHTML=
+ db.clients
+ .filter(x=>
+  (x.name+" "+x.company)
+  .toLowerCase()
+  .includes(q)
+ )
+ .map(c=>`
+
+<tr>
+
+<td>
+<b>${esc(c.name)}</b>
+</td>
+
+<td>${esc(c.company)}</td>
+
+<td>${esc(c.plan)}</td>
+
+<td>${money(c.value)}</td>
+
+<td>Dia ${c.due}</td>
+
+<td>
+<span class="badge green">
+${c.status}
+</span>
+</td>
+
+<td>
+
+<button
+class="btn danger small"
+onclick="delClient(${c.id})"
+>
+Excluir
+</button>
+
+</td>
+
+</tr>
+
+`)
+.join("")
+
+||
+`
+<tr>
+<td colspan="7">
+<div class="empty">
+Nenhum cliente cadastrado.
+</div>
+</td>
+</tr>
+`;
+
+}
+
+
+function renderContracts(){
+
+ $("contractsTable").innerHTML=
+ db.contracts.map(x=>`
+
+<tr>
+
+<td>${esc(x.client)}</td>
+
+<td>${dateBR(x.start)}</td>
+
+<td>${dateBR(x.end)}</td>
+
+<td>${money(x.value)}</td>
+
+<td>
+<span class="badge green">
+${x.status}
+</span>
+</td>
+
+</tr>
+
+`)
+.join("")
+
+||
+`
+<tr>
+<td colspan="5">
+<div class="empty">
+Nenhum contrato.
+</div>
+</td>
+</tr>
+`;
+
+}
+
+
+function renderCalendar(){
+
+ let el=$("calendarDays");
+
+ el.innerHTML="";
+
+ let now=new Date();
+
+ let y=now.getFullYear();
+
+ let m=now.getMonth();
+
+ let first=
+ new Date(y,m,1).getDay();
+
+ let days=
+ new Date(y,m+1,0).getDate();
+
+ for(
+  let i=0;
+  i<first;
+  i++
+ ){
+
+  el.innerHTML+="<div></div>";
+
+ }
+
+ for(
+  let d=1;
+  d<=days;
+  d++
+ ){
+
+  let dt=
+  `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+
+  let ev=
+  db.posts.filter(p=>p.date===dt);
+
+  el.innerHTML+=`
+
+<div class="day">
+
+<div class="dayNum">
+${d}
+</div>
+
+${ev.map(p=>`
+
+<div class="event ${
+ p.status==="Aprovado"||
+ p.status==="Publicado"
+ ?"approved":""
+}">
+
+${esc(p.client)}
+<br>
+${esc(p.theme)}
+
+</div>
+
+`).join("")}
+
+</div>
+
+`;
+
+ }
+
+}
+
+
+function renderArts(){
+
+ let p=
+ db.arts.filter(x=>x.status==="Pendente").length;
+
+ let ap=
+ db.arts.filter(x=>x.status==="Aprovada").length;
+
+ let ch=
+ db.arts.filter(
+  x=>x.status==="Alteração solicitada"
+ ).length;
+
+ $("aPending").textContent=p;
+
+ $("aApproved").textContent=ap;
+
+ $("aChanges").textContent=ch;
+
+ $("aTotal").textContent=db.arts.length;
+
+
+ $("artsTable").innerHTML=
+
+ db.arts.map(a=>`
+
+<tr>
+
+<td>
+
+<b>${esc(a.name)}</b>
+
+${a.image?
+`
+<br>
+<button
+class="btn small secondary"
+onclick="viewArt(${a.id})"
+>
+Visualizar
+</button>
+`
+:""}
+
+</td>
+
+<td>${esc(a.client)}</td>
+
+<td>${dateBR(a.date)}</td>
+
+<td>
+
+<span class="badge ${
+ a.status==="Aprovada"
+ ?"green":
+ a.status==="Alteração solicitada"
+ ?"red":"yellow"
+}">
+
+${a.status}
+
+</span>
+
+</td>
+
+<td>${esc(a.note||"-")}</td>
+
+<td>
+
+<div class="actions">
+
+<button
+class="btn small"
+onclick="setArtStatus(${a.id},'Aprovada')"
+>
+✓ Aprovar
+</button>
+
+<button
+class="btn small danger"
+onclick="askChange(${a.id})"
+>
+✕ Alteração
+</button>
+
+<button
+class="btn small secondary"
+onclick="delArt(${a.id})"
+>
+Excluir
+</button>
+
+</div>
+
+</td>
+
+</tr>
+
+`)
+.join("")
+
+||
+`
+<tr>
+<td colspan="6">
+<div class="empty">
+Nenhuma arte cadastrada.
+</div>
+</td>
+</tr>
+`;
+
+}
+
+
+function viewArt(id){
+
+ let a=db.arts.find(x=>x.id===id);
+
+ if(!a?.image)return;
+
+ let w=window.open("");
+
+ w.document.write(`
+
+<title>${esc(a.name)}</title>
+
+<body
+style="
+margin:0;
+background:#111;
+display:grid;
+place-items:center
+">
+
+<img
+src="${a.image}"
+style="
+max-width:95vw;
+max-height:95vh;
+object-fit:contain
+"
+>
+
+</body>
+
+`);
+
+}
+
+
+function askChange(id){
+
+ let note=
+ prompt(
+  "Descreva a alteração solicitada:"
+ );
+
+ if(note===null)return;
+
+ let a=
+ db.arts.find(x=>x.id===id);
+
+ a.status=
+ "Alteração solicitada";
+
+ a.note=note;
+
+ save();
+
+}
+
+
+function renderTraffic(){
+
+ let inv=
+ db.campaigns.reduce(
+  (s,x)=>s+x.invest,
+  0
+ );
+
+ let leads=
+ db.campaigns.reduce(
+  (s,x)=>s+x.leads,
+  0
+ );
+
+ let rev=
+ db.campaigns.reduce(
+  (s,x)=>s+x.revenue,
+  0
+ );
+
+ $("tInvest").textContent=
+ money(inv);
+
+ $("tLeads").textContent=
+ leads;
+
+ $("tCpl").textContent=
+ money(
+  leads?inv/leads:0
+ );
+
+ $("tRoas").textContent=
+ (inv?rev/inv:0).toFixed(2)+"x";
+
+
+ $("campaignsTable").innerHTML=
+
+ db.campaigns.map(x=>`
+
+<tr>
+
+<td>${esc(x.name)}</td>
+
+<td>${esc(x.client)}</td>
+
+<td>${money(x.invest)}</td>
+
+<td>${x.leads}</td>
+
+<td>${money(x.leads?x.invest/x.leads:0)}</td>
+
+<td>${money(x.revenue)}</td>
+
+<td>${(x.invest?x.revenue/x.invest:0).toFixed(2)}x</td>
+
+</tr>
+
+`)
+.join("")
+
+||
+`
+<tr>
+<td colspan="7">
+<div class="empty">
+Nenhuma campanha.
+</div>
+</td>
+</tr>
+`;
+
+}
+
+
+function renderLeads(){
+
+ let props=
+ db.leads.filter(
+  x=>x.status==="Proposta"
+ ).length;
+
+ let won=
+ db.leads.filter(
+  x=>x.status==="Venda"
+ );
+
+ let rev=
+ won.reduce(
+  (s,x)=>s+x.value,
+  0
+ );
+
+ $("vLeads").textContent=
+ db.leads.length;
+
+ $("vProps").textContent=
+ props;
+
+ $("vWon").textContent=
+ won.length;
+
+ $("vRevenue").textContent=
+ money(rev);
+
+
+ $("leadsTable").innerHTML=
+
+ db.leads.map(x=>{
+
+ let cls=
+ x.status==="Venda"
+ ?"green":
+ x.status==="Perdido"
+ ?"red":
+ x.status==="Proposta"
+ ?"yellow":
+ "blue";
+
+ return`
+
+<tr>
+
+<td>
+<b>${esc(x.name)}</b>
+</td>
+
+<td>${esc(x.phone)}</td>
+
+<td>${esc(x.interest)}</td>
+
+<td>
+
+<span class="badge ${cls}">
+${esc(x.status)}
+</span>
+
+</td>
+
+<td>${dateBR(x.follow)}</td>
+
+<td>${money(x.value)}</td>
+
+</tr>
+
+`;
+
+ }).join("")
+
+ ||
+
+`
+<tr>
+<td colspan="6">
+<div class="empty">
+Nenhum lead.
+</div>
+</td>
+</tr>
+`;
+
+}
+
+
+function paymentStats(){
+
+ let r=0;
+ let d=0;
+ let l=0;
+ let c=0;
+
+ db.payments.forEach(x=>{
+
+  if(x.status==="Pago")
+   r+=x.value;
+
+  else if(x.status==="Pendente")
+   d+=x.value;
+
+  else
+   l+=x.value;
+
+  c+=
+  x.value*x.comm/100;
+
+ });
+
+ return{
+  r,
+  d,
+  l,
+  c
+ };
+
+}
+
+
+function renderPayments(){
+
+ let s=
+ paymentStats();
+
+ $("fReceived").textContent=
+ money(s.r);
+
+ $("fDue").textContent=
+ money(s.d);
+
+ $("fLate").textContent=
+ money(s.l);
+
+ $("fComm").textContent=
+ money(s.c);
+
+
+ $("paymentsTable").innerHTML=
+
+ db.payments.map(x=>{
+
+ let cls=
+ x.status==="Pago"
+ ?"green":
+ x.status==="Atrasado"
+ ?"red":
+ "yellow";
+
+ return`
+
+<tr>
+
+<td>${esc(x.client)}</td>
+
+<td>${money(x.value)}</td>
+
+<td>${dateBR(x.due)}</td>
+
+<td>${dateBR(x.payment)}</td>
+
+<td>
+
+<span class="badge ${cls}">
+${x.status}
+</span>
+
+</td>
+
+<td>
+${money(x.value*x.comm/100)}
+</td>
+
+<td>
+
+<button
+class="btn danger small"
+onclick="delPayment(${x.id})"
+>
+Excluir
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+ }).join("")
+
+ ||
+
+`
+<tr>
+<td colspan="7">
+<div class="empty">
+Nenhuma mensalidade.
+</div>
+</td>
+</tr>
+`;
+
+}
+
+
+function delPayment(id){
+
+ if(
+  confirm("Excluir mensalidade?")
+ ){
+
+  db.payments=
+  db.payments.filter(x=>x.id!==id);
+
+  save();
+
+ }
+
+}
+
+
+function renderDashboard(){
+
+ let ps=
+ paymentStats();
+
+ let sales=
+ db.leads
+ .filter(x=>x.status==="Venda")
+ .reduce(
+  (s,x)=>s+x.value,
+  0
+ );
+
+ $("dClients").textContent=
+ db.clients.filter(
+  x=>x.status==="Ativo"
+ ).length;
+
+ $("dReceived").textContent=
+ money(ps.r);
+
+ $("dLeads").textContent=
+ db.leads.length;
+
+ $("dSales").textContent=
+ money(sales);
+
+
+ let arts=
+ db.arts.filter(
+  x=>x.status==="Pendente"
+ );
+
+ $("pendingCount").textContent=
+ arts.length;
+
+
+ $("pendingList").innerHTML=
+
+ arts.slice(0,5).map(a=>`
+
+<div
+style="
+padding:10px 0;
+border-bottom:1px solid var(--line)
+"
+>
+
+<b>${esc(a.name)}</b>
+
+<br>
+
+<span class="muted">
+${esc(a.client)}
+</span>
+
+<button
+class="btn small"
+style="float:right"
+onclick="showPage('artes')"
+>
+Abrir
+</button>
+
+</div>
+
+`)
+.join("")
+
+||
+`
+<div class="empty">
+Tudo em dia 🎉
+</div>
+`;
+
+
+ let vals=
+ [
+  .45,
+  .56,
+  .61,
+  .70,
+  .76,
+  .82,
+  .90,
+  1
+ ].map(v=>
+  Math.round(
+   db.clients.reduce(
+    (s,x)=>s+x.value,
+    0
+   )*v
+  )
+ );
+
+ let max=
+ Math.max(...vals,1);
+
+
+ $("chart").innerHTML=
+
+ vals.map((v,i)=>`
+
+<div class="barCol">
+
+<div class="barValue">
+${money(v)}
+</div>
+
+<div
+class="bar"
+style="
+height:${Math.max(
+4,
+v/max*165
+)}px
+"
+></div>
+
+<div class="barLabel">
+${[
+"Jan",
+"Fev",
+"Mar",
+"Abr",
+"Mai",
+"Jun",
+"Jul",
+"Ago"
+][i]}
+</div>
+
+</div>
+
+`)
+.join("");
+
+}
+
+
+function generateReport(){
+
+ let chosen=
+ [
+  ...document
+  .querySelectorAll(
+   ".reportChecks input:checked"
+  )
+ ]
+ .map(x=>x.value);
+
+
+ let h=`
+
+<div
+style="
+text-align:center;
+margin-bottom:20px
+"
+>
+
+<h2 style="margin:0">
+N7 COMPANY
+</h2>
+
+<p class="muted">
+Relatório selecionado —
+${new Date().toLocaleDateString("pt-BR")}
+</p>
+
+</div>
+
+`;
+
+
+ const add=(title,html)=>{
+
+  h+=`
+
+<div
+style="
+padding:15px 0;
+border-top:1px solid var(--line)
+"
+>
+
+<h3 style="margin:0 0 10px">
+${title}
+</h3>
+
+${html}
+
+</div>
+
+`;
+
+ };
+
+
+ if(
+  chosen.includes("clientes")
+ ){
+
+  add(
+   "Clientes",
+   `
+Total:
+<b>${db.clients.length}</b>
+
+|
+
+Ativos:
+<b>
+${db.clients.filter(
+ x=>x.status==="Ativo"
+).length}
+</b>
+
+|
+
+Receita contratada:
+<b>
+${money(
+ db.clients.reduce(
+  (s,x)=>s+x.value,
+  0
+ )
+)}
+</b>
+`
+  );
+
+ }
+
+
+ if(
+  chosen.includes("conteudo")
+ ){
+
+  add(
+   "Conteúdo",
+   `
+Publicações:
+<b>${db.posts.length}</b>
+
+|
+
+Aprovadas/publicadas:
+<b>
+${db.posts.filter(
+ x=>
+ x.status==="Aprovado"||
+ x.status==="Publicado"
+).length}
+</b>
+`
+  );
+
+ }
+
+
+ if(
+  chosen.includes("trafego")
+ ){
+
+  let inv=
+  db.campaigns.reduce(
+   (s,x)=>s+x.invest,
+   0
+  );
+
+  let le=
+  db.campaigns.reduce(
+   (s,x)=>s+x.leads,
+   0
+  );
+
+  let re=
+  db.campaigns.reduce(
+   (s,x)=>s+x.revenue,
+   0
+  );
+
+  add(
+   "Tráfego pago",
+   `
+Investimento:
+<b>${money(inv)}</b>
+
+|
+
+Leads:
+<b>${le}</b>
+
+|
+
+CPL:
+<b>${money(le?inv/le:0)}</b>
+
+|
+
+ROAS:
+<b>${(inv?re/inv:0).toFixed(2)}x</b>
+`
+  );
+
+ }
+
+
+ if(
+  chosen.includes("leads")
+ ){
+
+  add(
+   "Leads e CRM",
+   `
+Leads:
+<b>${db.leads.length}</b>
+
+|
+
+Propostas:
+<b>
+${db.leads.filter(
+ x=>x.status==="Proposta"
+).length}
+</b>
+`
+  );
+
+ }
+
+
+ if(
+  chosen.includes("vendas")
+ ){
+
+  let won=
+  db.leads.filter(
+   x=>x.status==="Venda"
+  );
+
+  let r=
+  won.reduce(
+   (s,x)=>s+x.value,
+   0
+  );
+
+  add(
+   "Vendas",
+   `
+Vendas:
+<b>${won.length}</b>
+
+|
+
+Faturamento:
+<b>${money(r)}</b>
+`
+  );
+
+ }
+
+
+ if(
+  chosen.includes("financeiro")
+ ){
+
+  let s=
+  paymentStats();
+
+  add(
+   "Financeiro",
+   `
+Recebido:
+<b>${money(s.r)}</b>
+
+|
+
+A receber:
+<b>${money(s.d)}</b>
+
+|
+
+Atrasado:
+<b>${money(s.l)}</b>
+`
+  );
+
+ }
+
+
+ if(
+  chosen.includes("mensalidades")
+ ){
+
+  add(
+   "Mensalidades",
+   `
+Lançamentos:
+<b>${db.payments.length}</b>
+
+|
+
+Pagos:
+<b>
+${db.payments.filter(
+ x=>x.status==="Pago"
+).length}
+</b>
+
+|
+
+Pendentes:
+<b>
+${db.payments.filter(
+ x=>x.status==="Pendente"
+).length}
+</b>
+
+|
+
+Atrasados:
+<b>
+${db.payments.filter(
+ x=>x.status==="Atrasado"
+).length}
+</b>
+`
+  );
+
+ }
+
+
+ if(
+  chosen.includes("comissoes")
+ ){
+
+  add(
+   "Comissões",
+   `
+Total estimado:
+<b>
+${money(paymentStats().c)}
+</b>
+`
+  );
+
+ }
+
+
+ $("reportOutput").innerHTML=h;
+
+}
+
+
+function exportReport(){
+
+ generateReport();
+
+ let w=
+ window.open(
+  "",
+  "_blank"
+ );
+
+ w.document.write(`
+
+<html>
+
+<head>
+
+<title>
+Relatório N7 Company
+</title>
+
+<style>
+
+body{
+font-family:Arial;
+padding:35px;
+color:#111
+}
+
+h2,h3{
+margin-top:0
+}
+
+.muted{
+color:#666
+}
+
+</style>
+
+</head>
+
+<body>
+
+${$("reportOutput").innerHTML}
+
+</body>
+
+</html>
+
+`);
+
+ w.document.close();
+
+ setTimeout(
+  ()=>w.print(),
+  400
+ );
+
+}
+
+
+function backup(){
+
+ let blob=
+ new Blob(
+  [
+   JSON.stringify(
+    db,
+    null,
+    2
+   )
+  ],
+  {
+   type:"application/json"
+  }
+ );
+
+ let a=
+ document.createElement("a");
+
+ a.href=
+ URL.createObjectURL(blob);
+
+ a.download=
+ "backup-n7-company-v2.json";
+
+ a.click();
+
+ URL.revokeObjectURL(a.href);
+
+}
+
+
+function restoreInput(){
+
+ $("restoreFile").click();
+
+}
+
+
+function restore(e){
+
+ let f=
+ e.target.files[0];
+
+ if(!f)return;
+
+ let r=
+ new FileReader();
+
+ r.onload=()=>{
+
+  try{
+
+   let x=
+   JSON.parse(
+    r.result
+   );
+
+   if(
+    !x.clients||
+    !x.payments
+   )
+    throw Error();
+
+   db=x;
+
+   save();
+
+   alert(
+    "Backup restaurado com sucesso."
+   );
+
+  }
+
+  catch{
+
+   alert(
+    "Backup inválido."
+   );
+
+  }
+
+ };
+
+ r.readAsText(f);
+
+}
+
+
+function renderAll(){
+
+ renderClients();
+
+ renderContracts();
+
+ renderCalendar();
+
+ renderArts();
+
+ renderTraffic();
+
+ renderLeads();
+
+ renderPayments();
+
+ renderDashboard();
+
+ generateReport();
+
+}
+
+
+renderAll();
+
+</script>
+
+</body>
+</html>
